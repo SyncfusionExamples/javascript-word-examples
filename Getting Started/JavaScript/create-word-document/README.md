@@ -47,7 +47,7 @@ Install the following software:
 
 ## Installation
 
-The sample loads the library from the unpkg CDN, so you do not install any package. The `index.html` file references these scripts, in this order: `ej2-base`, `ej2-compression`, `ej2-office-common`, `ej2-xlsx` and `ej2-docx`.
+The sample loads the library from the Syncfusion CDN with a single script, `ej2.min.js`, so you do not install any package. The script exposes the Word library as `ej.docx`.
 
 ## Running the Application
 
