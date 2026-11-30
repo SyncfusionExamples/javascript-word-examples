@@ -34,7 +34,7 @@ The `createWordDocument()` function performs these operations:
 
 ### index.html
 
-`index.html` loads the Syncfusion scripts from a CDN, and shows the description and the **Generate Word** button. `index.js` loads the two images and calls `createWordDocument()` when you click the button.
+`index.html` loads the Syncfusion scripts from a CDN, and shows the description and the **Generate Word** button. `images.js` holds the two sample images as Base64 strings. `index.js` decodes them and calls `createWordDocument()` when you click the button.
 
 When you click the button, the Word document is generated and downloaded.
 
