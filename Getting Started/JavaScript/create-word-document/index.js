@@ -1,12 +1,13 @@
 const { BuiltInStyle, BorderStyle, Color, HorizontalOrigin, ParagraphAlignment, WordDocument, TextWrappingStyle, VerticalOrigin } = ej.docx;
 
-/** Fetch a sample image as raw bytes for embedding into the document. */
-async function fetchImageBytes(path) {
-  const response = await fetch(path);
-  if (!response.ok) {
-    throw new Error(`Failed to load ${path}: ${response.status} ${response.statusText}`);
+/** Convert a Base64 string into raw bytes for embedding into the document. */
+function base64ToBytes(base64) {
+  const binary = atob(base64);
+  const bytes = new Uint8Array(binary.length);
+  for (let i = 0; i < binary.length; i++) {
+    bytes[i] = binary.charCodeAt(i);
   }
-  return new Uint8Array(await response.arrayBuffer());
+  return bytes;
 }
 
 function createWordDocument(mountain200, mountain300) {
@@ -207,9 +208,8 @@ function createWordDocument(mountain200, mountain300) {
   wordDocument.save('Output.docx');
 }
 
-document.getElementById('generate').addEventListener('click', async () => {
-  // Load the picture bytes first, so the document is only built when the images are available.
-  const mountain200 = await fetchImageBytes('assets/Mountain-200.png');
-  const mountain300 = await fetchImageBytes('assets/Mountain-300.png');
+document.getElementById('generate').addEventListener('click', () => {
+  const mountain200 = base64ToBytes(mountain200Base64);
+  const mountain300 = base64ToBytes(mountain300Base64);
   createWordDocument(mountain200, mountain300);
 });

@@ -42,7 +42,7 @@ When you click the button, the Word document is generated and downloaded.
 
 Install the following software:
 
-- Visual Studio Code with the Live Server extension, or any static web server
+- Visual Studio Code, or any web browser
 - An internet connection, because the scripts load from a CDN
 
 ## Installation
@@ -51,7 +51,7 @@ The sample loads the library from the Syncfusion CDN with a single script, `ej2.
 
 ## Running the Application
 
-This sample needs no build step. Open `index.html` in Visual Studio Code and click **Go Live** (Live Server), or serve the folder with any static web server. Serving over HTTP is required, because the sample fetches the images with `fetch()`.
+This sample needs no build step and no web server. Open `index.html` in Visual Studio Code and use the Run button, or open the file in a browser. The sample images are embedded in `images.js` as Base64 strings, so no `fetch()` call is needed and the page works from `file://`.
 
 Click **Generate Word** to create and download the Word document.
 
