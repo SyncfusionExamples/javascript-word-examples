@@ -1,4 +1,4 @@
-import { WordDocument } from '@syncfusion/ej2-docx';
+import { WordDocument, BreakType } from '@syncfusion/ej2-docx';
 
 function createWordDocument(): void {
   // Creates a new Word document
@@ -12,17 +12,33 @@ function createWordDocument(): void {
   let paraText = 'AdventureWorks Cycles, the fictitious company on which the AdventureWorks sample databases are based, is a large, multinational manufacturing company.';
 
   // Appends text to the first page in the document
-  paragraph.appendText('\r\r[ First Page ] \r\r' + paraText);
+  paragraph.appendBreak(BreakType.LineBreak);
+  paragraph.appendBreak(BreakType.LineBreak);
+  paragraph.appendText('[ First Page ] ');
+  paragraph.appendBreak(BreakType.LineBreak);
+  paragraph.appendBreak(BreakType.LineBreak);
+  paragraph.appendText(paraText);
   paragraph.paragraphFormat.pageBreakAfter = true;
 
   // Appends text to the second page in the document
   paragraph = section.body.appendParagraph();
-  paragraph.appendText('\r\r[ Second Page ] \r\r' + paraText);
+  paragraph.appendBreak(BreakType.LineBreak);
+  paragraph.appendBreak(BreakType.LineBreak);
+  paragraph.appendText('[ Second Page ] ');
+  paragraph.appendBreak(BreakType.LineBreak);
+  paragraph.appendBreak(BreakType.LineBreak);
+  paragraph.appendText(paraText);
   paragraph.paragraphFormat.pageBreakAfter = true;
 
   // Appends text to the third page in the document
   paragraph = section.body.appendParagraph();
-  paragraph.appendText('\r\r[ Third Page ] \r\r' + paraText);
+  // The text is added with line breaks, because appendText does not accept '\r' in 35.2.14
+  paragraph.appendBreak(BreakType.LineBreak);
+  paragraph.appendBreak(BreakType.LineBreak);
+  paragraph.appendText('[ Third Page ] ');
+  paragraph.appendBreak(BreakType.LineBreak);
+  paragraph.appendBreak(BreakType.LineBreak);
+  paragraph.appendText(paraText);
 
   // Inserts the default page header
   paragraph = section.headersFooters.oddHeader.appendParagraph();
