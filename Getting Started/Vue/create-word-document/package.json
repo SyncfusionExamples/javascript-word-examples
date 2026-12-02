@@ -9,7 +9,7 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@syncfusion/ej2-docx": "^35.2.14",
+    "@syncfusion/ej2-docx": "*",
     "vue": "^3.5.0"
   },
   "devDependencies": {
