@@ -1,13 +1,12 @@
 const { BuiltInStyle, BorderStyle, Color, HorizontalOrigin, ParagraphAlignment, WordDocument, TextWrappingStyle, VerticalOrigin } = ej.docx;
 
-/** Convert a Base64 string into raw bytes for embedding into the document. */
-function base64ToBytes(base64) {
-  const binary = atob(base64);
-  const bytes = new Uint8Array(binary.length);
-  for (let i = 0; i < binary.length; i++) {
-    bytes[i] = binary.charCodeAt(i);
+/** Fetch a sample image as raw bytes for embedding into the document. */
+async function fetchImageBytes(path) {
+  const response = await fetch(path);
+  if (!response.ok) {
+    throw new Error(`Failed to load ${path}: ${response.status} ${response.statusText}`);
   }
-  return bytes;
+  return new Uint8Array(await response.arrayBuffer());
 }
 
 function createWordDocument(mountain200, mountain300) {
@@ -208,8 +207,8 @@ function createWordDocument(mountain200, mountain300) {
   wordDocument.save('Output.docx');
 }
 
-document.getElementById('generate').addEventListener('click', () => {
-  const mountain200 = base64ToBytes(mountain200Base64);
-  const mountain300 = base64ToBytes(mountain300Base64);
+document.getElementById('generate').addEventListener('click', async () => {
+  const mountain200 = await fetchImageBytes('https://cdn.syncfusion.com/content/word-resources/Mountain-200.png');
+  const mountain300 = await fetchImageBytes('https://cdn.syncfusion.com/content/word-resources/Mountain-300.png');
   createWordDocument(mountain200, mountain300);
 });
